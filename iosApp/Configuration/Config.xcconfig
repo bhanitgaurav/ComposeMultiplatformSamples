@@ -1,0 +1,7 @@
+TEAM_ID=
+
+PRODUCT_NAME=LoginExample
+PRODUCT_BUNDLE_IDENTIFIER=com.bhanit.sample.loginexample.LoginExample$(TEAM_ID)
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0

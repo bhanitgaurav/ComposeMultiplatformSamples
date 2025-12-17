@@ -1,0 +1,17 @@
+package com.bhanit.sample.loginexample.navigation
+
+import kotlinx.serialization.Serializable
+
+sealed interface Screen {
+    @Serializable
+    data object Splash : Screen
+
+    @Serializable
+    data object Login : Screen
+
+    @Serializable
+    data object Register : Screen
+
+    @Serializable
+    data class Dashboard(val data: String) : Screen
+}

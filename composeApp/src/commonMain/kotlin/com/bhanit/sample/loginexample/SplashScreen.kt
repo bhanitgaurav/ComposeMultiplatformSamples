@@ -1,0 +1,66 @@
+package com.bhanit.sample.loginexample
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.bhanit.sample.loginexample.viewmodel.SplashViewModel
+import kotlinx.coroutines.delay
+import loginexample.composeapp.generated.resources.Res
+import loginexample.composeapp.generated.resources.compose_multiplatform
+import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.annotation.KoinExperimentalAPI
+
+
+@OptIn(KoinExperimentalAPI::class)
+@Composable
+fun SplashScreen(
+    onNavigate: (Boolean) -> Unit,
+    viewModel: SplashViewModel = koinViewModel()
+) {
+    val isUserLoggedIn by viewModel.isUserLoggedIn.collectAsState()
+
+    LaunchedEffect(Unit) {
+        delay(2000)
+        viewModel.checkUserSession()
+    }
+
+    LaunchedEffect(isUserLoggedIn) {
+        if (isUserLoggedIn != null) {
+            onNavigate(isUserLoggedIn == true)
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "Welcome to Compose Multiplatform",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Image(
+                painter = painterResource(Res.drawable.compose_multiplatform),
+                contentDescription = null
+            )
+        }
+    }
+}

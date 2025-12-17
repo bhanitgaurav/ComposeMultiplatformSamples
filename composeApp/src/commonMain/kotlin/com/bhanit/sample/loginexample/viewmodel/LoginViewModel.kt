@@ -1,0 +1,58 @@
+package com.bhanit.sample.loginexample.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.bhanit.sample.loginexample.domain.usecase.ClearUserUseCase
+import com.bhanit.sample.loginexample.domain.usecase.GetUserUseCase
+import com.bhanit.sample.loginexample.domain.usecase.ValidateInputUseCase
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+class LoginViewModel(
+    private val getUserUseCase: GetUserUseCase,
+    private val clearUserUseCase: ClearUserUseCase,
+    private val validateInputUseCase: ValidateInputUseCase
+) : ViewModel() {
+
+    private val _loginState = MutableStateFlow<LoginState>(LoginState.Idle)
+    val loginState: StateFlow<LoginState> = _loginState.asStateFlow()
+
+    fun login(usernameInput: String, passwordInput: String) {
+        if (!validateInputUseCase.validateUsername(usernameInput) || !validateInputUseCase.validatePassword(passwordInput)) {
+            _loginState.value = LoginState.Error("Invalid Input")
+            return
+        }
+
+        viewModelScope.launch {
+            _loginState.value = LoginState.Loading
+            val savedUser = getUserUseCase().first()
+            if (savedUser != null && savedUser.username == usernameInput && savedUser.password == passwordInput) {
+                _loginState.value = LoginState.Success(savedUser.username)
+            } else {
+                _loginState.value = LoginState.Error("Invalid Credentials")
+            }
+        }
+    }
+
+    fun switchUser() {
+        viewModelScope.launch {
+            clearUserUseCase()
+            _loginState.value = LoginState.Logout
+        }
+    }
+    
+    fun resetState() {
+         _loginState.value = LoginState.Idle
+    }
+}
+
+sealed class LoginState {
+    data object Idle : LoginState()
+    data object Loading : LoginState()
+    data class Success(val username: String) : LoginState()
+    data class Error(val message: String) : LoginState()
+    data object Logout : LoginState()
+}
