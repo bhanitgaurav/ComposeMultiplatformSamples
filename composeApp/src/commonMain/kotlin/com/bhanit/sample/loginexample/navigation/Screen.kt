@@ -14,4 +14,7 @@ sealed interface Screen {
 
     @Serializable
     data class Dashboard(val data: String) : Screen
+
+    @Serializable
+    data class ComponentDetail(val name: String) : Screen
 }

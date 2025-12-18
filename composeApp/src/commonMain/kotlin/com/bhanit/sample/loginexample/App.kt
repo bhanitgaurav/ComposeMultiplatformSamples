@@ -1,12 +1,37 @@
 package com.bhanit.sample.loginexample
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.*
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.bhanit.sample.loginexample.dashboard.DashboardView
+import com.bhanit.sample.loginexample.features.AppBarView
+import com.bhanit.sample.loginexample.features.BadgesView
+import com.bhanit.sample.loginexample.features.ButtonsView
+import com.bhanit.sample.loginexample.features.CardsView
+import com.bhanit.sample.loginexample.features.CarouselView
+import com.bhanit.sample.loginexample.features.CheckboxView
+import com.bhanit.sample.loginexample.features.ChipsView
+import com.bhanit.sample.loginexample.features.DateTimePickerView
+import com.bhanit.sample.loginexample.features.DialogsView
+import com.bhanit.sample.loginexample.features.IconsView
+import com.bhanit.sample.loginexample.features.ListsView
+import com.bhanit.sample.loginexample.features.LoadingView
+import com.bhanit.sample.loginexample.features.MenusView
+import com.bhanit.sample.loginexample.features.NavigationsView
+import com.bhanit.sample.loginexample.features.RadioButtonView
+import com.bhanit.sample.loginexample.features.SearchView
+import com.bhanit.sample.loginexample.features.SheetsView
+import com.bhanit.sample.loginexample.features.SlidersView
+import com.bhanit.sample.loginexample.features.SnackbarView
+import com.bhanit.sample.loginexample.features.SwitchView
+import com.bhanit.sample.loginexample.features.TabsView
+import com.bhanit.sample.loginexample.features.TextFieldsView
+import com.bhanit.sample.loginexample.features.ToolbarsView
+import com.bhanit.sample.loginexample.features.TooltipsView
 import com.bhanit.sample.loginexample.navigation.Screen
 import com.bhanit.sample.loginexample.registrationAndLogin.LoginView
 import com.bhanit.sample.loginexample.registrationAndLogin.RegisterView
@@ -77,7 +102,47 @@ fun App() {
 
             composable<Screen.Dashboard> { backStackEntry ->
                 val dashboard: Screen.Dashboard = backStackEntry.toRoute()
-                DashboardView(dashboard.data)
+                DashboardView(
+                    data = dashboard.data, onNavigate = { featureName ->
+                        navController.navigate(Screen.ComponentDetail(featureName))
+                    })
+            }
+
+            composable<Screen.ComponentDetail> { backStackEntry ->
+                val detail: Screen.ComponentDetail = backStackEntry.toRoute()
+                // Simple scaffold or just the view. Ideally we'd wrap in a scaffold with back button.
+                // For now just showing the view as per user instruction "open a new screen".
+                // We'll wrap in a Box/Surface if needed or the views themselves have content.
+                // Ideally we should have a back button but user didn't explicitly ask for TopBar yet.
+                // But let's assume system back works or add a simple column if needed.
+                // Actually, let's just show the content.
+                when (detail.name) {
+                    "AppBar" -> AppBarView(onBack = { navController.popBackStack() })
+                    "Badges" -> BadgesView(onBack = { navController.popBackStack() })
+                    "Buttons" -> ButtonsView(onBack = { navController.popBackStack() })
+                    "Cards" -> CardsView(onBack = { navController.popBackStack() })
+                    "Carousel" -> CarouselView(onBack = { navController.popBackStack() })
+                    "Checkbox" -> CheckboxView(onBack = { navController.popBackStack() })
+                    "Chips" -> ChipsView(onBack = { navController.popBackStack() })
+                    "Date & Time Picker" -> DateTimePickerView(onBack = { navController.popBackStack() })
+                    "Dialogs" -> DialogsView(onBack = { navController.popBackStack() })
+                    "Icons" -> IconsView(onBack = { navController.popBackStack() })
+                    "Lists" -> ListsView(onBack = { navController.popBackStack() })
+                    "Loading & Progress" -> LoadingView(onBack = { navController.popBackStack() })
+                    "Menus" -> MenusView(onBack = { navController.popBackStack() })
+                    "Navigations" -> NavigationsView(onBack = { navController.popBackStack() })
+                    "RadioButton" -> RadioButtonView(onBack = { navController.popBackStack() })
+                    "Search" -> SearchView(onBack = { navController.popBackStack() })
+                    "Sheets" -> SheetsView(onBack = { navController.popBackStack() })
+                    "Sliders" -> SlidersView(onBack = { navController.popBackStack() })
+                    "Snackbar" -> SnackbarView(onBack = { navController.popBackStack() })
+                    "Switch" -> SwitchView(onBack = { navController.popBackStack() })
+                    "Tabs" -> TabsView(onBack = { navController.popBackStack() })
+                    "TextFields" -> TextFieldsView(onBack = { navController.popBackStack() })
+                    "Toolbars" -> ToolbarsView(onBack = { navController.popBackStack() })
+                    "Tooltips" -> TooltipsView(onBack = { navController.popBackStack() })
+                    else -> Text("Unknown Feature: ${detail.name}")
+                }
             }
         }
     }
