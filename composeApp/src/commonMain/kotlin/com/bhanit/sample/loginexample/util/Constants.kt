@@ -11,7 +11,6 @@ object Constants {
         "Chips",
         "Date & Time Picker",
         "Dialogs",
-        "Icons",
         "Lists",
         "Loading & Progress",
         "Menus",

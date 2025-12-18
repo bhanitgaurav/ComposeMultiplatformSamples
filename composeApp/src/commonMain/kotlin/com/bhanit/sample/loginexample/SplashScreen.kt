@@ -15,14 +15,22 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bhanit.sample.loginexample.viewmodel.SplashViewModel
 import kotlinx.coroutines.delay
 import loginexample.composeapp.generated.resources.Res
 import loginexample.composeapp.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.annotation.KoinExperimentalAPI
+
+@Preview
+@Composable
+fun SplashScreenPreview() {
+    SplashScreen(onNavigate = {})
+}
 
 
 @OptIn(KoinExperimentalAPI::class)
@@ -52,6 +60,7 @@ fun SplashScreen(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
+                textAlign = TextAlign.Center,
                 text = "Welcome to Compose Multiplatform",
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground

@@ -17,4 +17,7 @@ sealed interface Screen {
 
     @Serializable
     data class ComponentDetail(val name: String) : Screen
+
+    @Serializable
+    data class FullImage(val imageUrl: String) : Screen
 }

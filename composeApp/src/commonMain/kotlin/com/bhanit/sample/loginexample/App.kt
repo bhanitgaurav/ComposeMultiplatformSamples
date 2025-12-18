@@ -1,12 +1,21 @@
-package com.bhanit.sample.loginexample
-
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import coil3.ImageLoader
+import coil3.compose.setSingletonImageLoaderFactory
+import coil3.network.ktor3.KtorNetworkFetcherFactory
+import com.bhanit.sample.loginexample.SplashScreen
 import com.bhanit.sample.loginexample.dashboard.DashboardView
 import com.bhanit.sample.loginexample.features.AppBarView
 import com.bhanit.sample.loginexample.features.BadgesView
@@ -17,7 +26,6 @@ import com.bhanit.sample.loginexample.features.CheckboxView
 import com.bhanit.sample.loginexample.features.ChipsView
 import com.bhanit.sample.loginexample.features.DateTimePickerView
 import com.bhanit.sample.loginexample.features.DialogsView
-import com.bhanit.sample.loginexample.features.IconsView
 import com.bhanit.sample.loginexample.features.ListsView
 import com.bhanit.sample.loginexample.features.LoadingView
 import com.bhanit.sample.loginexample.features.MenusView
@@ -37,9 +45,18 @@ import com.bhanit.sample.loginexample.registrationAndLogin.LoginView
 import com.bhanit.sample.loginexample.registrationAndLogin.RegisterView
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
+
 @Composable
 @Preview
 fun App() {
+    setSingletonImageLoaderFactory { context ->
+        ImageLoader.Builder(context)
+            .components {
+                add(KtorNetworkFetcherFactory())
+            }
+            .build()
+    }
+
     MaterialTheme {
         val navController = rememberNavController()
         
@@ -121,12 +138,14 @@ fun App() {
                     "Badges" -> BadgesView(onBack = { navController.popBackStack() })
                     "Buttons" -> ButtonsView(onBack = { navController.popBackStack() })
                     "Cards" -> CardsView(onBack = { navController.popBackStack() })
-                    "Carousel" -> CarouselView(onBack = { navController.popBackStack() })
+                    "Carousel" -> CarouselView(
+                        onBack = { navController.popBackStack() },
+                        onImageClick = { url -> navController.navigate(Screen.FullImage(url)) }
+                    )
                     "Checkbox" -> CheckboxView(onBack = { navController.popBackStack() })
                     "Chips" -> ChipsView(onBack = { navController.popBackStack() })
                     "Date & Time Picker" -> DateTimePickerView(onBack = { navController.popBackStack() })
                     "Dialogs" -> DialogsView(onBack = { navController.popBackStack() })
-                    "Icons" -> IconsView(onBack = { navController.popBackStack() })
                     "Lists" -> ListsView(onBack = { navController.popBackStack() })
                     "Loading & Progress" -> LoadingView(onBack = { navController.popBackStack() })
                     "Menus" -> MenusView(onBack = { navController.popBackStack() })
@@ -144,6 +163,41 @@ fun App() {
                     else -> Text("Unknown Feature: ${detail.name}")
                 }
             }
+
+            composable<Screen.FullImage> { backStackEntry ->
+                val fullImage: Screen.FullImage = backStackEntry.toRoute()
+                FullImageView(url = fullImage.imageUrl, onBack = { navController.popBackStack() })
+            }
         }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FullImageView(url: String, onBack: () -> Unit) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Full Image") },
+                navigationIcon = {
+                    androidx.compose.material3.IconButton(onClick = onBack) {
+                        androidx.compose.material3.Icon(
+                            imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back"
+                        )
+                    }
+                }
+            )
+        }
+    ) { innerPadding ->
+        coil3.compose.AsyncImage(
+            model = url,
+            contentDescription = null,
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            modifier = androidx.compose.ui.Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(androidx.compose.ui.graphics.Color.Black)
+        )
     }
 }

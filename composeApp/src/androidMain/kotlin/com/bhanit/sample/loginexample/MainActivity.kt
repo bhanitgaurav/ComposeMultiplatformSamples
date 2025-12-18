@@ -1,5 +1,6 @@
 package com.bhanit.sample.loginexample
 
+import App
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
