@@ -27,6 +27,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
+@Preview
+@Composable
+fun SheetsPreview() {
+    SheetsView(onBack = {})
+}
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,7 +76,7 @@ fun SheetsView(onBack: () -> Unit) {
                 sheetState = sheetState
             ) {
                 Column(
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     SectionHeader("Bottom Sheet Content")

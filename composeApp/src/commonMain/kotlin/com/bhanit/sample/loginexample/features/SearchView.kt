@@ -24,6 +24,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
+
+@Preview
+@Composable
+fun SearchViewPreview() {
+    SearchView(onBack = {})
+}
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,10 +59,12 @@ fun SearchView(onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp),
+                .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            SectionHeader("Simple Docked Search Bar")
+            SectionHeader(
+                "Simple Docked Search Bar"
+            )
 
             DockedSearchBar(
                 query = query,

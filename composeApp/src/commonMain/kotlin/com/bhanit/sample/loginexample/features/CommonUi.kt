@@ -10,14 +10,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SectionHeader(title: String) {
+fun SectionHeader(
+    title: String,
+    modifier: Modifier = Modifier
+        .fillMaxWidth()
+        .padding(top = 0.dp, bottom = 8.dp),
+) {
     Text(
         text = title,
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 16.dp, bottom = 8.dp),
+        modifier = modifier,
         textAlign = TextAlign.Start
     )
 }

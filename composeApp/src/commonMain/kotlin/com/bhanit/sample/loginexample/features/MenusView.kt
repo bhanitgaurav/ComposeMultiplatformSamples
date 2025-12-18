@@ -16,7 +16,6 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -29,6 +28,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
+@Preview
+@Composable
+fun MenusPreview() {
+    MenusView(onBack = {})
+}
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,7 +86,7 @@ fun MenusView(onBack: () -> Unit) {
 
             HorizontalDivider()
 
-            Text("Exposed Dropdown Menu", style = MaterialTheme.typography.titleMedium)
+            SectionHeader("Exposed Dropdown Menu")
             ExposedDropdownMenuBox(
                 expanded = expandedBox,
                 onExpandedChange = { expandedBox = !expandedBox }

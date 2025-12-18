@@ -22,7 +22,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
+@Preview
+@Composable
+fun NavigationsPreview() {
+    NavigationsView(onBack = {})
+}
+
 
 // No changes needed for NavigationsView as it uses Box with Center alignment and no section headers in main content.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,7 +44,10 @@ fun NavigationsView(onBack: () -> Unit) {
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-                SectionHeader("Drawer Title")
+                SectionHeader(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    title = "Drawer Title"
+                )
                 HorizontalDivider()
                 NavigationDrawerItem(
                     label = { Text("Item 1") },
