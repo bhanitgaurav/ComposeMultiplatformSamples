@@ -1,4 +1,4 @@
-rootProject.name = "LoginExample"
+rootProject.name = "ComposeMultiplatformSamples"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

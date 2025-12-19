@@ -31,9 +31,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bhanit.sample.loginexample.viewmodel.SplashViewModel
+import composemultiplatformsamples.composeapp.generated.resources.Res
+import composemultiplatformsamples.composeapp.generated.resources.compose_multiplatform
 import kotlinx.coroutines.delay
-import loginexample.composeapp.generated.resources.Res
-import loginexample.composeapp.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
