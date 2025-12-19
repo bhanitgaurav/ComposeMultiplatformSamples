@@ -74,6 +74,7 @@ fun App() {
     val primaryColor by viewModel.primaryColor.collectAsState()
     val secondaryColor by viewModel.secondaryColor.collectAsState()
     val tertiaryColor by viewModel.tertiaryColor.collectAsState()
+    val fontFamilyName by viewModel.fontFamily.collectAsState()
 
     val colorScheme = when (themeMode) {
         "DARK" -> darkColorScheme()
@@ -103,7 +104,40 @@ fun App() {
         else -> lightColorScheme()
     }
 
-    MaterialTheme(colorScheme = colorScheme) {
+
+    val selectedFontFamily = when (fontFamilyName) {
+        "Serif" -> androidx.compose.ui.text.font.FontFamily.Serif
+        "SansSerif" -> androidx.compose.ui.text.font.FontFamily.SansSerif
+        "Monospace" -> androidx.compose.ui.text.font.FontFamily.Monospace
+        "Cursive" -> androidx.compose.ui.text.font.FontFamily.Cursive
+        "Poppins" -> androidx.compose.ui.text.font.FontFamily.Default // Fallback: Font loading issue
+        "Merriweather" -> androidx.compose.ui.text.font.FontFamily.Serif // Fallback
+        "Roboto" -> androidx.compose.ui.text.font.FontFamily.SansSerif // Fallback
+        else -> androidx.compose.ui.text.font.FontFamily.Default
+    }
+
+    val typography = androidx.compose.material3.Typography(
+        displayLarge = MaterialTheme.typography.displayLarge.copy(fontFamily = selectedFontFamily),
+        displayMedium = MaterialTheme.typography.displayMedium.copy(fontFamily = selectedFontFamily),
+        displaySmall = MaterialTheme.typography.displaySmall.copy(fontFamily = selectedFontFamily),
+        headlineLarge = MaterialTheme.typography.headlineLarge.copy(fontFamily = selectedFontFamily),
+        headlineMedium = MaterialTheme.typography.headlineMedium.copy(fontFamily = selectedFontFamily),
+        headlineSmall = MaterialTheme.typography.headlineSmall.copy(fontFamily = selectedFontFamily),
+        titleLarge = MaterialTheme.typography.titleLarge.copy(fontFamily = selectedFontFamily),
+        titleMedium = MaterialTheme.typography.titleMedium.copy(fontFamily = selectedFontFamily),
+        titleSmall = MaterialTheme.typography.titleSmall.copy(fontFamily = selectedFontFamily),
+        bodyLarge = MaterialTheme.typography.bodyLarge.copy(fontFamily = selectedFontFamily),
+        bodyMedium = MaterialTheme.typography.bodyMedium.copy(fontFamily = selectedFontFamily),
+        bodySmall = MaterialTheme.typography.bodySmall.copy(fontFamily = selectedFontFamily),
+        labelLarge = MaterialTheme.typography.labelLarge.copy(fontFamily = selectedFontFamily),
+        labelMedium = MaterialTheme.typography.labelMedium.copy(fontFamily = selectedFontFamily),
+        labelSmall = MaterialTheme.typography.labelSmall.copy(fontFamily = selectedFontFamily)
+    )
+
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = typography
+    ) {
         val navController = rememberNavController()
 
         NavHost(

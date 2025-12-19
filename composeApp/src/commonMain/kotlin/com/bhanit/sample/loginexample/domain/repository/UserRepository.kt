@@ -17,4 +17,6 @@ interface UserRepository {
     fun getSecondaryColor(): Flow<Long>
     suspend fun setTertiaryColor(color: Long)
     fun getTertiaryColor(): Flow<Long>
+    suspend fun setFontFamily(font: String)
+    fun getFontFamily(): Flow<String>
 }

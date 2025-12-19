@@ -24,6 +24,7 @@ class UserRepositoryImpl(
         val PRIMARY_COLOR = longPreferencesKey("primary_color")
         val SECONDARY_COLOR = longPreferencesKey("secondary_color")
         val TERTIARY_COLOR = longPreferencesKey("tertiary_color")
+        val FONT_FAMILY = stringPreferencesKey("font_family")
     }
 
     override suspend fun saveUser(user: User) {
@@ -108,6 +109,18 @@ class UserRepositoryImpl(
     override fun getTertiaryColor(): Flow<Long> {
         return dataStore.data.map { preferences ->
             preferences[PreferencesKeys.TERTIARY_COLOR] ?: 0xFF3700B3 // Default Dark Purple
+        }
+    }
+
+    override suspend fun setFontFamily(font: String) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.FONT_FAMILY] = font
+        }
+    }
+
+    override fun getFontFamily(): Flow<String> {
+        return dataStore.data.map { preferences ->
+            preferences[PreferencesKeys.FONT_FAMILY] ?: "Default"
         }
     }
 }

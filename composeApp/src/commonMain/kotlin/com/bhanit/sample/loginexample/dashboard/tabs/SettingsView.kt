@@ -213,6 +213,59 @@ fun SettingsView(
                 )
             }
 
+
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Typography Settings
+            Text("Typography", style = MaterialTheme.typography.titleMedium)
+            Spacer(modifier = Modifier.height(8.dp))
+
+            val fontFamilyName by viewModel.fontFamily.collectAsState()
+            val fontOptions = listOf(
+                "Default",
+                "Serif",
+                "SansSerif",
+                "Monospace",
+                "Cursive",
+                "Poppins",
+                "Merriweather",
+                "Roboto"
+            )
+
+            Column {
+                fontOptions.forEach { font ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { viewModel.setFontFamily(font) }
+                            .padding(vertical = 4.dp)
+                    ) {
+                        RadioButton(
+                            selected = fontFamilyName == font,
+                            onClick = { viewModel.setFontFamily(font) }
+                        )
+                        Text(
+                            text = font,
+                            style = MaterialTheme.typography.bodyLarge,
+                            // Preview the font style in the list itself
+                            fontFamily = when (font) {
+                                "Serif" -> androidx.compose.ui.text.font.FontFamily.Serif
+                                "SansSerif" -> androidx.compose.ui.text.font.FontFamily.SansSerif
+                                "Monospace" -> androidx.compose.ui.text.font.FontFamily.Monospace
+                                "Cursive" -> androidx.compose.ui.text.font.FontFamily.Cursive
+                                "Poppins" -> androidx.compose.ui.text.font.FontFamily.Default
+                                "Merriweather" -> androidx.compose.ui.text.font.FontFamily.Serif
+                                "Roboto" -> androidx.compose.ui.text.font.FontFamily.SansSerif
+                                else -> androidx.compose.ui.text.font.FontFamily.Default
+                            },
+                            modifier = Modifier.padding(start = 8.dp)
+                        )
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
