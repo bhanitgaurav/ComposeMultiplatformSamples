@@ -1,3 +1,16 @@
+/*
+ * Implemented by Bhanit Gaurav
+ * Date: 20 Dec 2025
+ *
+ * This file is part of a learning and experimental project.
+ * It was written to explore concepts, patterns, and APIs
+ * through hands-on practice and personal experimentation.
+ *
+ * Website: https://bhanit.com
+ * GitHub: https://github.com/bhanitgaurav
+ * Medium: https://medium.com/@bhanitgaurav 
+ */
+
 package com.bhanit.sample.loginexample
 
 import android.app.Application
@@ -7,7 +20,7 @@ import com.bhanit.sample.loginexample.data.local.AndroidContextHolder
 import com.bhanit.sample.loginexample.di.initKoin
 
 class LoginExampleApplication : Application() {
-    val TAG = "LoginExampleApplication";
+    val TAG = "LoginExampleApplication"
     override fun onCreate() {
         super.onCreate()
         Log.d(TAG, "onCreate: ")
