@@ -17,6 +17,18 @@ class SettingsViewModel(
     val isBiometricEnabled: StateFlow<Boolean> = userRepository.isBiometricEnabled()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val themeMode: StateFlow<String> = userRepository.getThemeMode()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "LIGHT")
+
+    val primaryColor: StateFlow<Long> = userRepository.getPrimaryColor()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0xFF6200EE)
+
+    val secondaryColor: StateFlow<Long> = userRepository.getSecondaryColor()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0xFF03DAC6)
+
+    val tertiaryColor: StateFlow<Long> = userRepository.getTertiaryColor()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0xFF3700B3)
+
     private val _changePasswordState =
         MutableStateFlow<ChangePasswordState>(ChangePasswordState.Idle)
     val changePasswordState: StateFlow<ChangePasswordState> = _changePasswordState
@@ -24,6 +36,30 @@ class SettingsViewModel(
     fun toggleBiometric(enabled: Boolean) {
         viewModelScope.launch {
             userRepository.setBiometricEnabled(enabled)
+        }
+    }
+
+    fun setThemeMode(mode: String) {
+        viewModelScope.launch {
+            userRepository.setThemeMode(mode)
+        }
+    }
+
+    fun setPrimaryColor(color: Long) {
+        viewModelScope.launch {
+            userRepository.setPrimaryColor(color)
+        }
+    }
+
+    fun setSecondaryColor(color: Long) {
+        viewModelScope.launch {
+            userRepository.setSecondaryColor(color)
+        }
+    }
+
+    fun setTertiaryColor(color: Long) {
+        viewModelScope.launch {
+            userRepository.setTertiaryColor(color)
         }
     }
 

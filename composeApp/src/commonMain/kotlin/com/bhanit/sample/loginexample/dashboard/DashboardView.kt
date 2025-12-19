@@ -1,5 +1,10 @@
 package com.bhanit.sample.loginexample.dashboard
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -86,14 +91,28 @@ fun DashboardView(
         }
     ) { innerPadding ->
         Surface(modifier = Modifier.padding(innerPadding)) {
-            when (selectedTab) {
-                DashboardTab.HOME -> HomeView(
-                    items = Constants.componentList,
-                    onItemClick = onNavigate
-                )
+            AnimatedContent(
+                targetState = selectedTab,
+                transitionSpec = {
+                    slideInVertically(
+                        initialOffsetY = { fullHeight -> fullHeight },
+                        animationSpec = tween(300)
+                    ) togetherWith slideOutVertically(
+                        targetOffsetY = { fullHeight -> -fullHeight },
+                        animationSpec = tween(300)
+                    )
+                },
+                label = "DashboardTabTransition"
+            ) { targetTab ->
+                when (targetTab) {
+                    DashboardTab.HOME -> HomeView(
+                        items = Constants.componentList,
+                        onItemClick = onNavigate
+                    )
 
-                DashboardTab.ABOUT -> AboutView()
-                DashboardTab.SETTINGS -> SettingsView(onLogout = onLogout)
+                    DashboardTab.ABOUT -> AboutView()
+                    DashboardTab.SETTINGS -> SettingsView(onLogout = onLogout)
+                }
             }
         }
     }

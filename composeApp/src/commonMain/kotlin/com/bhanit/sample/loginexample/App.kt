@@ -1,3 +1,6 @@
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -7,7 +10,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -46,8 +54,9 @@ import com.bhanit.sample.loginexample.features.TooltipsView
 import com.bhanit.sample.loginexample.navigation.Screen
 import com.bhanit.sample.loginexample.registrationAndLogin.LoginView
 import com.bhanit.sample.loginexample.registrationAndLogin.RegisterView
+import com.bhanit.sample.loginexample.viewmodel.SettingsViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
-
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 @Preview
@@ -60,10 +69,71 @@ fun App() {
             .build()
     }
 
-    MaterialTheme {
+    val viewModel: SettingsViewModel = koinViewModel()
+    val themeMode by viewModel.themeMode.collectAsState()
+    val primaryColor by viewModel.primaryColor.collectAsState()
+    val secondaryColor by viewModel.secondaryColor.collectAsState()
+    val tertiaryColor by viewModel.tertiaryColor.collectAsState()
+
+    val colorScheme = when (themeMode) {
+        "DARK" -> darkColorScheme()
+        "LIGHT" -> lightColorScheme()
+        "CUSTOM" -> {
+            val primary = Color(primaryColor)
+            val secondary = Color(secondaryColor)
+            val tertiary = Color(tertiaryColor)
+
+            lightColorScheme(
+                primary = primary,
+                onPrimary = Color.White,
+                primaryContainer = primary.copy(alpha = 0.8f),
+                onPrimaryContainer = Color.White,
+                secondary = secondary,
+                onSecondary = Color.White,
+                secondaryContainer = secondary.copy(alpha = 0.8f),
+                onSecondaryContainer = Color.White,
+                tertiary = tertiary,
+                onTertiary = Color.White,
+                tertiaryContainer = tertiary.copy(alpha = 0.8f),
+                onTertiaryContainer = Color.White,
+                // In a real app we'd generate a full palette
+            )
+        }
+
+        else -> lightColorScheme()
+    }
+
+    MaterialTheme(colorScheme = colorScheme) {
         val navController = rememberNavController()
-        
-        NavHost(navController = navController, startDestination = Screen.Splash) {
+
+        NavHost(
+            navController = navController,
+            startDestination = Screen.Splash,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { it },
+                    animationSpec = tween(300)
+                )
+            },
+            exitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { -it },
+                    animationSpec = tween(300)
+                )
+            },
+            popEnterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { -it },
+                    animationSpec = tween(300)
+                )
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { it },
+                    animationSpec = tween(300)
+                )
+            }
+        ) {
             composable<Screen.Splash> {
                 SplashScreen(
                     onNavigate = { shouldShowLogin ->
@@ -213,7 +283,7 @@ fun FullImageView(url: String, onBack: () -> Unit) {
             modifier = androidx.compose.ui.Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(androidx.compose.ui.graphics.Color.Black)
+                .background(Color.Black)
         )
     }
 }
