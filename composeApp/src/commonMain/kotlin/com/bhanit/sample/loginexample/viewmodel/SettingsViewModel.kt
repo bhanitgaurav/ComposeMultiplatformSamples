@@ -74,11 +74,16 @@ class SettingsViewModel(
 
     fun logout() {
         viewModelScope.launch {
-            userRepository.clearUser()
+            // userRepository.clearUser() // User requested to keep data on logout
+            // Just simulate logout delay or action if needed, or do nothing.
+            _changePasswordState.value = ChangePasswordState.Idle
         }
     }
 
     fun changePassword(oldPass: String, newPass: String) {
+        val trimmedOldPass = oldPass.trim()
+        val trimmedNewPass = newPass.trim()
+
         viewModelScope.launch {
             _changePasswordState.value = ChangePasswordState.Loading
             val user = userRepository.getUser().first()
@@ -87,12 +92,12 @@ class SettingsViewModel(
                 return@launch
             }
 
-            if (user.password != oldPass) {
+            if (user.password != trimmedOldPass) {
                 _changePasswordState.value = ChangePasswordState.Error("Incorrect old password")
                 return@launch
             }
 
-            val updatedUser = user.copy(password = newPass)
+            val updatedUser = user.copy(password = trimmedNewPass)
             userRepository.saveUser(updatedUser)
             _changePasswordState.value = ChangePasswordState.Success
         }

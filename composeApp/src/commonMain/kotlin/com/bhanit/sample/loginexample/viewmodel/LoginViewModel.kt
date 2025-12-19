@@ -26,7 +26,13 @@ class LoginViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     fun login(usernameInput: String, passwordInput: String) {
-        if (!validateInputUseCase.validateUsername(usernameInput) || !validateInputUseCase.validatePassword(passwordInput)) {
+        val trimmedUsername = usernameInput.trim()
+        val trimmedPassword = passwordInput.trim()
+
+        if (!validateInputUseCase.validateUsername(trimmedUsername) || !validateInputUseCase.validatePassword(
+                trimmedPassword
+            )
+        ) {
             _loginState.value = LoginState.Error("Invalid Input")
             return
         }
@@ -34,10 +40,15 @@ class LoginViewModel(
         viewModelScope.launch {
             _loginState.value = LoginState.Loading
             val savedUser = getUserUseCase().first()
-            if (savedUser != null && savedUser.username == usernameInput && savedUser.password == passwordInput) {
-                _loginState.value = LoginState.Success(savedUser.username)
+
+            if (savedUser == null) {
+                _loginState.value = LoginState.Error("No user registered on this device")
+            } else if (savedUser.username != trimmedUsername) {
+                _loginState.value = LoginState.Error("User not found")
+            } else if (savedUser.password != trimmedPassword) {
+                _loginState.value = LoginState.Error("Invalid Password")
             } else {
-                _loginState.value = LoginState.Error("Invalid Credentials")
+                _loginState.value = LoginState.Success(savedUser.username)
             }
         }
     }

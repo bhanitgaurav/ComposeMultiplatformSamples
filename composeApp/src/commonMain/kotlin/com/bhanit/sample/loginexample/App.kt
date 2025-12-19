@@ -201,18 +201,9 @@ fun App() {
             
             composable<Screen.Register> {
                 RegisterView(
-                    onRegisterSuccess = {
-                        // After register, we could go to Dashboard or Login. 
-                        // Assuming auto-login and go to Dashboard.
-                        // Ideally we pass username here too or get it from VM/DataStore.
-                        // For demo, passing generic string or retrieving last saved logic helper if needed.
-                        // But Dashboard requires data.
-                        // Let's pass "New User" or static. 
-                        // Better: RegisterView passes username.
-                        // But RegisterView onRegisterSuccess is () -> Unit.
-                        // I'll update it to pass username or just navigate to Login.
-                        // Or navigate to Dashboard with "Welcome".
-                        navController.navigate(Screen.Dashboard("New User")) {
+                    onRegisterSuccess = { username ->
+                        // Navigate to Dashboard with the actual registered username
+                        navController.navigate(Screen.Dashboard(username)) {
                             popUpTo<Screen.Register> { inclusive = true }
                         }
                     },

@@ -21,8 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun HomeView(
+    username: String,
     items: List<String>,
     onItemClick: (String) -> Unit,
 ) {
@@ -34,6 +36,19 @@ fun HomeView(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
+            stickyHeader {
+                androidx.compose.material3.Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    Text(
+                        text = "Hello, $username",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(bottom = 16.dp, top = 8.dp)
+                    )
+                }
+            }
             items(items) { item ->
                 Card(
                     onClick = { onItemClick(item) },
@@ -64,7 +79,7 @@ fun HomeView(
 @Preview
 @Composable
 fun HomeViewPreview() {
-    HomeView(items = listOf("Button", "Checkbox", "Icon"), onItemClick = {})
+    HomeView(username = "Guest", items = listOf("Button", "Checkbox", "Icon"), onItemClick = {})
 }
 
 

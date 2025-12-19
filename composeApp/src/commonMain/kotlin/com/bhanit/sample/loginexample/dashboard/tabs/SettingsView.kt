@@ -70,8 +70,8 @@ fun SettingsView(
 
     LaunchedEffect(changePasswordState) {
         if (changePasswordState is ChangePasswordState.Success) {
-            snackbarHostState.showSnackbar("Password changed successfully")
             showPasswordDialog = false
+            snackbarHostState.showSnackbar("Password changed successfully")
             viewModel.resetChangePasswordState()
         } else if (changePasswordState is ChangePasswordState.Error) {
             snackbarHostState.showSnackbar((changePasswordState as ChangePasswordState.Error).message)

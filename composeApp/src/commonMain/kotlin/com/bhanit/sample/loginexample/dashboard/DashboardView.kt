@@ -106,6 +106,7 @@ fun DashboardView(
             ) { targetTab ->
                 when (targetTab) {
                     DashboardTab.HOME -> HomeView(
+                        username = data,
                         items = Constants.componentList,
                         onItemClick = onNavigate
                     )
@@ -126,6 +127,6 @@ fun DashboardViewPreview() {
 
 enum class DashboardTab(val label: String, val icon: ImageVector) {
     HOME("Home", Icons.Default.Home),
-    ABOUT("About", Icons.Default.Info),
+    ABOUT("Bhanit Gaurav", Icons.Default.Info),
     SETTINGS("Settings", Icons.Default.Settings)
 }
