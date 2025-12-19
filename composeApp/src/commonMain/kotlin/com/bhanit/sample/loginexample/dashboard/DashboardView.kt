@@ -63,21 +63,23 @@ fun DashboardView(
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            NavigationBar {
-                DashboardTab.values().forEach { tab ->
-                    NavigationBarItem(
-                        selected = selectedTab == tab,
-                        onClick = {
-                            if (tab == DashboardTab.HOME) {
-                                backStack.clear()
-                                backStack.add(DashboardTab.HOME)
-                            } else if (selectedTab != tab) {
-                                backStack.add(tab)
-                            }
-                        },
-                        icon = { Icon(tab.icon, contentDescription = tab.label) },
-                        label = { Text(tab.label) }
-                    )
+            if (selectedTab != DashboardTab.ABOUT) {
+                NavigationBar {
+                    DashboardTab.values().forEach { tab ->
+                        NavigationBarItem(
+                            selected = selectedTab == tab,
+                            onClick = {
+                                if (tab == DashboardTab.HOME) {
+                                    backStack.clear()
+                                    backStack.add(DashboardTab.HOME)
+                                } else if (selectedTab != tab) {
+                                    backStack.add(tab)
+                                }
+                            },
+                            icon = { Icon(tab.icon, contentDescription = tab.label) },
+                            label = { Text(tab.label) }
+                        )
+                    }
                 }
             }
         }
