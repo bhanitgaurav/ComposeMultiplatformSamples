@@ -26,6 +26,7 @@ import com.bhanit.sample.loginexample.features.CheckboxView
 import com.bhanit.sample.loginexample.features.ChipsView
 import com.bhanit.sample.loginexample.features.DateTimePickerView
 import com.bhanit.sample.loginexample.features.DialogsView
+import com.bhanit.sample.loginexample.features.ExoPlayerView
 import com.bhanit.sample.loginexample.features.ListsView
 import com.bhanit.sample.loginexample.features.LoadingView
 import com.bhanit.sample.loginexample.features.MenusView
@@ -152,6 +153,7 @@ fun App() {
                     "Chips" -> ChipsView(onBack = { navController.popBackStack() })
                     "Date & Time Picker" -> DateTimePickerView(onBack = { navController.popBackStack() })
                     "Dialogs" -> DialogsView(onBack = { navController.popBackStack() })
+                    "ExoPlayer" -> ExoPlayerView(onBack = { navController.popBackStack() })
                     "Lists" -> ListsView(onBack = { navController.popBackStack() })
                     "Loading & Progress" -> LoadingView(onBack = { navController.popBackStack() })
                     "Menus" -> MenusView(onBack = { navController.popBackStack() })

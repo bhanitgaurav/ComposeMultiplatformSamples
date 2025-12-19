@@ -11,6 +11,7 @@ object Constants {
         "Chips",
         "Date & Time Picker",
         "Dialogs",
+        "ExoPlayer",
         "Lists",
         "Loading & Progress",
         "Menus",
