@@ -30,6 +30,7 @@ import com.bhanit.sample.loginexample.features.ListsView
 import com.bhanit.sample.loginexample.features.LoadingView
 import com.bhanit.sample.loginexample.features.MenusView
 import com.bhanit.sample.loginexample.features.NavigationsView
+import com.bhanit.sample.loginexample.features.PermissionsView
 import com.bhanit.sample.loginexample.features.RadioButtonView
 import com.bhanit.sample.loginexample.features.SearchView
 import com.bhanit.sample.loginexample.features.SheetsView
@@ -155,6 +156,7 @@ fun App() {
                     "Loading & Progress" -> LoadingView(onBack = { navController.popBackStack() })
                     "Menus" -> MenusView(onBack = { navController.popBackStack() })
                     "Navigations" -> NavigationsView(onBack = { navController.popBackStack() })
+                    "Permissions" -> PermissionsView(onBack = { navController.popBackStack() })
                     "RadioButton" -> RadioButtonView(onBack = { navController.popBackStack() })
                     "Search" -> SearchView(onBack = { navController.popBackStack() })
                     "Sheets" -> SheetsView(onBack = { navController.popBackStack() })

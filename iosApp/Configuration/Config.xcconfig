@@ -1,7 +1,18 @@
-TEAM_ID=
+// Team identifier from Apple Developer account. Set this to your Team ID (e.g., 1A2B3C4D5E)
+DEVELOPMENT_TEAM = 
 
-PRODUCT_NAME=LoginExample
-PRODUCT_BUNDLE_IDENTIFIER=com.bhanit.sample.loginexample.LoginExample$(TEAM_ID)
+// Base bundle identifier prefix you own in your developer account
+BUNDLE_ID_PREFIX = com.bhanit.sample.loginexample
 
-CURRENT_PROJECT_VERSION=1
-MARKETING_VERSION=1.0
+// Product name and full bundle identifier
+PRODUCT_NAME = LoginExample
+PRODUCT_BUNDLE_IDENTIFIER = $(BUNDLE_ID_PREFIX).$(PRODUCT_NAME)
+// Marketing/build versions
+CURRENT_PROJECT_VERSION = 1
+MARKETING_VERSION = 1.0
+
+// Enable automatic signing for debug/dev installs to devices
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+PROVISIONING_PROFILE_SPECIFIER =
+

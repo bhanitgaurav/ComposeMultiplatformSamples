@@ -15,6 +15,7 @@ object Constants {
         "Loading & Progress",
         "Menus",
         "Navigations",
+        "Permissions",
         "RadioButton",
         "Search",
         "Sheets",

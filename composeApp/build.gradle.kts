@@ -54,6 +54,7 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.webview)
             implementation(libs.datetime)
+            implementation(libs.permissions.compose)
 
 
 
