@@ -71,7 +71,7 @@ graph TD
 **Bhanit Gaurav**
 
 - 🌐 **Website:** [bhanit.com](https://bhanit.com)
-- 🐙 **GitHub:** [bhanitgaurav](https://github.com/bhanitgaurav)
+- 🐙 **GitHub:** [ComposeMultiplatformSamples](https://github.com/bhanitgaurav/ComposeMultiplatformSamples)
 - 📝 **Medium:** [bhanitgaurav](https://medium.com/@bhanitgaurav)
 
 ---
