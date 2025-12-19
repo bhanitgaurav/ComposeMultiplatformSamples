@@ -103,7 +103,7 @@ fun AppBarView(onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -132,13 +132,19 @@ fun AppBarView(onBack: () -> Unit) {
             var active by remember { mutableStateOf(false) }
 
             DockedSearchBar(
-                query = text,
-                onQueryChange = { text = it },
-                onSearch = { active = false },
-                active = active,
-                onActiveChange = { active = it },
-                placeholder = { Text("Search...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                inputField = {
+                    androidx.compose.material3.SearchBarDefaults.InputField(
+                        query = text,
+                        onQueryChange = { text = it },
+                        onSearch = { active = false },
+                        expanded = active,
+                        onExpandedChange = { active = it },
+                        placeholder = { Text("Search...") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    )
+                },
+                expanded = active,
+                onExpandedChange = { active = it },
                 modifier = Modifier.padding(16.dp).fillMaxWidth()
             ) {
                 repeat(4) { idx ->

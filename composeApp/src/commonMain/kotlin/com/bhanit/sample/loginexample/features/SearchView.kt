@@ -80,21 +80,27 @@ fun SearchView(onBack: () -> Unit) {
             )
 
             DockedSearchBar(
-                query = query,
-                onQueryChange = { query = it },
-                onSearch = { active = false },
-                active = active,
-                onActiveChange = { active = it },
-                placeholder = { Text("Hinted search text") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                trailingIcon = {
-                    if (active) Icon(
-                        Icons.Default.Close,
-                        contentDescription = "Close",
-                        modifier = Modifier.clickable {
-                            if (query.isNotEmpty()) query = "" else active = false
-                        })
-                }
+                inputField = {
+                    androidx.compose.material3.SearchBarDefaults.InputField(
+                        query = query,
+                        onQueryChange = { query = it },
+                        onSearch = { active = false },
+                        expanded = active,
+                        onExpandedChange = { active = it },
+                        placeholder = { Text("Hinted search text") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        trailingIcon = {
+                            if (active) Icon(
+                                Icons.Default.Close,
+                                contentDescription = "Close",
+                                modifier = Modifier.clickable {
+                                    if (query.isNotEmpty()) query = "" else active = false
+                                })
+                        }
+                    )
+                },
+                expanded = active,
+                onExpandedChange = { active = it },
             ) {
                 repeat(4) { idx ->
                     ListItem(

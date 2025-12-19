@@ -109,7 +109,10 @@ fun MenusView(onBack: () -> Unit) {
                     onValueChange = {},
                     readOnly = true,
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedBox) },
-                    modifier = Modifier.menuAnchor()
+                    modifier = Modifier.menuAnchor(
+                        androidx.compose.material3.MenuAnchorType.PrimaryNotEditable,
+                        true
+                    )
                 )
                 ExposedDropdownMenu(
                     expanded = expandedBox,

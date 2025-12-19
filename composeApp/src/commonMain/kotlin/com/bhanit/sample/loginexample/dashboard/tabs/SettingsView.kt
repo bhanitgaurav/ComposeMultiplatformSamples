@@ -30,8 +30,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
@@ -352,7 +352,10 @@ fun SettingsView(
                     contentColor = MaterialTheme.colorScheme.onErrorContainer
                 )
             ) {
-                androidx.compose.material3.Icon(Icons.Default.ExitToApp, contentDescription = null)
+                androidx.compose.material3.Icon(
+                    Icons.AutoMirrored.Filled.ExitToApp,
+                    contentDescription = null
+                )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Logout")
             }
