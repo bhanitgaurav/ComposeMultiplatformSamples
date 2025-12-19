@@ -2,17 +2,21 @@ package com.bhanit.sample.loginexample.dashboard.tabs
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.multiplatform.webview.web.WebView
+import com.multiplatform.webview.web.rememberWebViewState
 
 @Composable
 fun AboutView() {
+    val state = rememberWebViewState("https://bhanit.com")
+    
     Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        modifier = Modifier.fillMaxSize()
     ) {
-        Text("About Screen")
+        WebView(
+            state = state,
+            modifier = Modifier.fillMaxSize()
+        )
     }
 }

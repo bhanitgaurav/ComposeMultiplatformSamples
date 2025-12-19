@@ -9,35 +9,72 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.bhanit.sample.loginexample.dashboard.tabs.AboutView
 import com.bhanit.sample.loginexample.dashboard.tabs.HomeView
 import com.bhanit.sample.loginexample.dashboard.tabs.SettingsView
+import com.bhanit.sample.loginexample.util.BackHandler
 import com.bhanit.sample.loginexample.util.Constants
+import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun DashboardView(
     data: String,
     onNavigate: (String) -> Unit,
+    onExit: () -> Unit = {},
 ) {
-    var selectedTab by remember { mutableStateOf(DashboardTab.HOME) }
+    val backStack = remember { mutableStateListOf(DashboardTab.HOME) }
+    val selectedTab = backStack.last()
+
+    var lastBackPressTime by remember { mutableStateOf(0L) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    BackHandler(enabled = true) {
+        if (backStack.size > 1) {
+            backStack.removeAt(backStack.lastIndex)
+        } else {
+            val currentTime = Clock.System.now().toEpochMilliseconds()
+            if (currentTime - lastBackPressTime < 2000) {
+                onExit()
+            } else {
+                lastBackPressTime = currentTime
+                scope.launch {
+                    snackbarHostState.showSnackbar("Press back again to exit")
+                }
+            }
+        }
+    }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             NavigationBar {
                 DashboardTab.values().forEach { tab ->
                     NavigationBarItem(
                         selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
+                        onClick = {
+                            if (tab == DashboardTab.HOME) {
+                                backStack.clear()
+                                backStack.add(DashboardTab.HOME)
+                            } else if (selectedTab != tab) {
+                                backStack.add(tab)
+                            }
+                        },
                         icon = { Icon(tab.icon, contentDescription = tab.label) },
                         label = { Text(tab.label) }
                     )

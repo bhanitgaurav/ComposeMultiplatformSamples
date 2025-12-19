@@ -120,9 +120,14 @@ fun App() {
             composable<Screen.Dashboard> { backStackEntry ->
                 val dashboard: Screen.Dashboard = backStackEntry.toRoute()
                 DashboardView(
-                    data = dashboard.data, onNavigate = { featureName ->
+                    data = dashboard.data,
+                    onNavigate = { featureName ->
                         navController.navigate(Screen.ComponentDetail(featureName))
-                    })
+                    },
+                    onExit = {
+                        navController.popBackStack()
+                    }
+                )
             }
 
             composable<Screen.ComponentDetail> { backStackEntry ->
