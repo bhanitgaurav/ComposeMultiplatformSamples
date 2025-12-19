@@ -26,4 +26,7 @@ sealed interface Screen {
 
     @Serializable
     data object Pagination : Screen
+
+    @Serializable
+    data object Profile : Screen
 }

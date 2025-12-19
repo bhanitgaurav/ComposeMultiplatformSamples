@@ -16,6 +16,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ExitToApp
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -39,7 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bhanit.sample.loginexample.features.AdvancedColorPicker
 import com.bhanit.sample.loginexample.util.rememberBiometricManager
@@ -51,12 +56,13 @@ import org.koin.compose.viewmodel.koinViewModel
 @Preview
 @Composable
 fun SettingsPreview() {
-    SettingsView(onLogout = {})
+    SettingsView(onNavigateToProfile = {}, onLogout = {})
 }
 
 @Composable
 fun SettingsView(
     viewModel: SettingsViewModel = koinViewModel(),
+    onNavigateToProfile: () -> Unit,
     onLogout: () -> Unit,
 ) {
     val isBiometricEnabled by viewModel.isBiometricEnabled.collectAsState()
@@ -87,206 +93,254 @@ fun SettingsView(
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
+                .padding(16.dp),
             horizontalAlignment = Alignment.Start,
         ) {
             Text(
                 "Settings",
                 style = MaterialTheme.typography.headlineMedium,
-                textAlign = TextAlign.Left
+                modifier = Modifier.padding(bottom = 16.dp)
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Biometric Toggle
-            if (isBiometricAvailable) {
+            // Profile Section
+            androidx.compose.material3.ElevatedCard(
+                onClick = onNavigateToProfile,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
+            ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "Enable Biometric Login",
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = "Profile",
+                        modifier = Modifier.size(48.dp),
+                        tint = MaterialTheme.colorScheme.primary
                     )
-                    Switch(
-                        checked = isBiometricEnabled,
-                        onCheckedChange = { viewModel.toggleBiometric(it) }
-                    )
-                }
-                Spacer(modifier = Modifier.height(16.dp))
-            }
-
-            // Theme Settings
-            Text("Appearance", style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.height(8.dp))
-
-            val themeMode by viewModel.themeMode.collectAsState()
-            val primaryColor by viewModel.primaryColor.collectAsState()
-            val secondaryColor by viewModel.secondaryColor.collectAsState()
-            val tertiaryColor by viewModel.tertiaryColor.collectAsState()
-
-            var showColorPicker by remember { mutableStateOf(false) }
-            var activeColorPicker by remember { mutableStateOf("PRIMARY") }
-
-            Column {
-                listOf("LIGHT", "DARK", "CUSTOM").forEach { mode ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { viewModel.setThemeMode(mode) }
-                            .padding(vertical = 4.dp)
-                    ) {
-                        RadioButton(
-                            selected = themeMode == mode,
-                            onClick = { viewModel.setThemeMode(mode) }
-                        )
-                        Text(
-                            text = when (mode) {
-                                "LIGHT" -> "Light Theme"
-                                "DARK" -> "Dark Theme"
-                                else -> "Custom Theme"
-                            },
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.padding(start = 8.dp)
-                        )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column {
+                        Text("My Profile", style = MaterialTheme.typography.titleMedium)
+                        Text("View details", style = MaterialTheme.typography.bodyMedium)
                     }
-                }
-
-                if (themeMode == "CUSTOM") {
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    ColorSelectionRow(
-                        label = "Primary Color",
-                        description = "Used for key components like FABs, buttons, and active states.",
-                        color = Color(primaryColor),
-                        onClick = {
-                            showColorPicker = true
-                            activeColorPicker = "PRIMARY"
-                        }
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    ColorSelectionRow(
-                        label = "Secondary Color",
-                        description = "Used for less prominent components like filter chips and floating content.",
-                        color = Color(secondaryColor),
-                        onClick = {
-                            showColorPicker = true
-                            activeColorPicker = "SECONDARY"
-                        }
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    ColorSelectionRow(
-                        label = "Tertiary Color",
-                        description = "Used for contrasting accents that balance primary and secondary colors.",
-                        color = Color(tertiaryColor),
-                        onClick = {
-                            showColorPicker = true
-                            activeColorPicker = "TERTIARY"
-                        }
+                    Spacer(modifier = Modifier.weight(1f))
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = "Go to Profile"
                     )
                 }
             }
 
-            if (showColorPicker) {
-                val initialColorLong = when (activeColorPicker) {
-                    "PRIMARY" -> primaryColor
-                    "SECONDARY" -> secondaryColor
-                    "TERTIARY" -> tertiaryColor
-                    else -> 0xFF000000
-                }
-
-                AdvancedColorPicker(
-                    initialColor = initialColorLong,
-                    onDismiss = { showColorPicker = false },
-                    onColorSelected = { colorLong ->
-                        when (activeColorPicker) {
-                            "PRIMARY" -> viewModel.setPrimaryColor(colorLong)
-                            "SECONDARY" -> viewModel.setSecondaryColor(colorLong)
-                            "TERTIARY" -> viewModel.setTertiaryColor(colorLong)
-                        }
-                        showColorPicker = false
-                    }
-                )
-            }
-
-
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Typography Settings
-            Text("Typography", style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.height(8.dp))
-
-            val fontFamilyName by viewModel.fontFamily.collectAsState()
-            val fontOptions = listOf(
-                "Default",
-                "Serif",
-                "SansSerif",
-                "Monospace",
-                "Cursive",
-                "Poppins",
-                "Merriweather",
-                "Roboto"
+            // Security Section
+            Text(
+                "Security",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
             )
+            androidx.compose.material3.Card(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp)
+            ) {
+                Column {
+                    if (isBiometricAvailable) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                                .clickable { viewModel.toggleBiometric(!isBiometricEnabled) }
+                                .padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            androidx.compose.material3.Icon(
+                                Icons.Default.Fingerprint,
+                                contentDescription = null
+                            )
+                            Spacer(modifier = Modifier.width(16.dp))
+                            Text("Biometric Login", modifier = Modifier.weight(1f))
+                            Switch(
+                                checked = isBiometricEnabled,
+                                onCheckedChange = { viewModel.toggleBiometric(it) }
+                            )
+                        }
+                        androidx.compose.material3.HorizontalDivider()
+                    }
 
-            Column {
-                fontOptions.forEach { font ->
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { viewModel.setFontFamily(font) }
-                            .padding(vertical = 4.dp)
+                        modifier = Modifier.fillMaxWidth().clickable { showPasswordDialog = true }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(
-                            selected = fontFamilyName == font,
-                            onClick = { viewModel.setFontFamily(font) }
+                        androidx.compose.material3.Icon(
+                            Icons.Default.Lock,
+                            contentDescription = null
                         )
-                        Text(
-                            text = font,
-                            style = MaterialTheme.typography.bodyLarge,
-                            // Preview the font style in the list itself
-                            fontFamily = when (font) {
-                                "Serif" -> androidx.compose.ui.text.font.FontFamily.Serif
-                                "SansSerif" -> androidx.compose.ui.text.font.FontFamily.SansSerif
-                                "Monospace" -> androidx.compose.ui.text.font.FontFamily.Monospace
-                                "Cursive" -> androidx.compose.ui.text.font.FontFamily.Cursive
-                                "Poppins" -> androidx.compose.ui.text.font.FontFamily.Default
-                                "Merriweather" -> androidx.compose.ui.text.font.FontFamily.Serif
-                                "Roboto" -> androidx.compose.ui.text.font.FontFamily.SansSerif
-                                else -> androidx.compose.ui.text.font.FontFamily.Default
-                            },
-                            modifier = Modifier.padding(start = 8.dp)
+                        Spacer(modifier = Modifier.width(16.dp))
+                        Text("Change Password", modifier = Modifier.weight(1f))
+                        androidx.compose.material3.Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Button(
-                onClick = { showPasswordDialog = true },
-                modifier = Modifier.fillMaxWidth()
+            // Appearance Section
+            Text(
+                "Appearance",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+            androidx.compose.material3.Card(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp)
             ) {
-                Text("Change Password")
+                Column {
+                    // Theme Mode
+                    val themeMode by viewModel.themeMode.collectAsState()
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text("Theme", style = MaterialTheme.typography.labelLarge)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        // Simple row of chips or radio buttons for theme
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            listOf("LIGHT", "DARK", "CUSTOM").forEach { mode ->
+                                androidx.compose.material3.FilterChip(
+                                    selected = themeMode == mode,
+                                    onClick = { viewModel.setThemeMode(mode) },
+                                    label = {
+                                        Text(
+                                            mode.lowercase().replaceFirstChar { it.uppercase() })
+                                    },
+                                    modifier = Modifier.padding(end = 8.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    if (themeMode == "CUSTOM") {
+                        androidx.compose.material3.HorizontalDivider()
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text("Custom Colors", style = MaterialTheme.typography.labelLarge)
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            val primaryColor by viewModel.primaryColor.collectAsState()
+                            val secondaryColor by viewModel.secondaryColor.collectAsState()
+                            val tertiaryColor by viewModel.tertiaryColor.collectAsState()
+
+                            var showColorPicker by remember { mutableStateOf(false) }
+                            var activeColorPicker by remember { mutableStateOf("PRIMARY") }
+
+                            ColorSelectionRow(
+                                label = "Primary Color",
+                                description = "Used for key components like FABs, buttons, and active states.",
+                                color = Color(primaryColor),
+                                onClick = {
+                                    showColorPicker = true
+                                    activeColorPicker = "PRIMARY"
+                                }
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            ColorSelectionRow(
+                                label = "Secondary Color",
+                                description = "Used for less prominent components like filter chips and floating content.",
+                                color = Color(secondaryColor),
+                                onClick = {
+                                    showColorPicker = true
+                                    activeColorPicker = "SECONDARY"
+                                }
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            ColorSelectionRow(
+                                label = "Tertiary Color",
+                                description = "Used for contrasting accents that balance primary and secondary colors.",
+                                color = Color(tertiaryColor),
+                                onClick = {
+                                    showColorPicker = true
+                                    activeColorPicker = "TERTIARY"
+                                }
+                            )
+
+                            if (showColorPicker) {
+                                val initialColorLong = when (activeColorPicker) {
+                                    "PRIMARY" -> primaryColor
+                                    "SECONDARY" -> secondaryColor
+                                    "TERTIARY" -> tertiaryColor
+                                    else -> 0xFF000000
+                                }
+
+                                AdvancedColorPicker(
+                                    initialColor = initialColorLong,
+                                    onDismiss = { showColorPicker = false },
+                                    onColorSelected = { colorLong ->
+                                        when (activeColorPicker) {
+                                            "PRIMARY" -> viewModel.setPrimaryColor(colorLong)
+                                            "SECONDARY" -> viewModel.setSecondaryColor(colorLong)
+                                            "TERTIARY" -> viewModel.setTertiaryColor(colorLong)
+                                        }
+                                        showColorPicker = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    androidx.compose.material3.HorizontalDivider()
+
+                    // Fonts
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text("Typography", style = MaterialTheme.typography.labelLarge)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        val fontFamilyName by viewModel.fontFamily.collectAsState()
+                        var showFontDialog by remember { mutableStateOf(false) }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showFontDialog = true },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = fontFamilyName,
+                                    style = MaterialTheme.typography.bodyLarge
+                                )
+                                Text(
+                                    text = "Tap to change font family",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            androidx.compose.material3.Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null
+                            )
+                        }
+
+                        if (showFontDialog) {
+                            TypographySelectionDialog(
+                                currentFont = fontFamilyName,
+                                onDismiss = { showFontDialog = false },
+                                onFontSelected = { font ->
+                                    viewModel.setFontFamily(font)
+                                    showFontDialog = false
+                                }
+                            )
+                        }
+                    }
+                }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
+            Spacer(modifier = Modifier.weight(1f))
+            
             Button(
                 onClick = {
                     viewModel.logout()
                     onLogout()
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer
                 )
             ) {
+                androidx.compose.material3.Icon(Icons.Default.ExitToApp, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
                 Text("Logout")
             }
         }
@@ -298,6 +352,89 @@ fun SettingsView(
             onConfirm = { old, new -> viewModel.changePassword(old, new) }
         )
     }
+}
+
+@Composable
+fun TypographySelectionDialog(
+    currentFont: String,
+    onDismiss: () -> Unit,
+    onFontSelected: (String) -> Unit,
+) {
+    val fonts = listOf(
+        "Default",
+        "Serif",
+        "SansSerif",
+        "Monospace",
+        "Cursive",
+        "Poppins",
+        "Merriweather",
+        "Roboto"
+    )
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Select Font Family") },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                fonts.forEach { font ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onFontSelected(font) }
+                            .padding(vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = font == currentFont,
+                            onClick = { onFontSelected(font) }
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = font,
+                            style = MaterialTheme.typography.bodyLarge,
+                            // Preview the font
+                            fontFamily = when (font) {
+                                "Serif" -> androidx.compose.ui.text.font.FontFamily.Serif
+                                "SansSerif" -> androidx.compose.ui.text.font.FontFamily.SansSerif
+                                "Monospace" -> androidx.compose.ui.text.font.FontFamily.Monospace
+                                "Cursive" -> androidx.compose.ui.text.font.FontFamily.Cursive
+                                "Poppins" -> androidx.compose.ui.text.font.FontFamily.Default
+                                "Merriweather" -> androidx.compose.ui.text.font.FontFamily.Serif
+                                "Roboto" -> androidx.compose.ui.text.font.FontFamily.SansSerif
+                                else -> androidx.compose.ui.text.font.FontFamily.Default
+                            },
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Close") // Redundant but follows dialog pattern
+            }
+        }
+    )
+}
+
+@Composable
+fun ColorCircle(color: Color, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .background(color)
+            .border(2.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
+            .clickable(onClick = onClick)
+    )
 }
 
 @Composable

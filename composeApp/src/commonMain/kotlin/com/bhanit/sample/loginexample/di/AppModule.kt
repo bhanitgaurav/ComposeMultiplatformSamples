@@ -53,4 +53,5 @@ val appModule = module {
     viewModel { SettingsViewModel(get()) }
     viewModel { com.bhanit.sample.loginexample.viewmodel.SwipeRefreshViewModel(get()) }
     viewModel { com.bhanit.sample.loginexample.viewmodel.PaginationViewModel(get()) }
+    viewModel { com.bhanit.sample.loginexample.viewmodel.ProfileViewModel(get()) }
 }

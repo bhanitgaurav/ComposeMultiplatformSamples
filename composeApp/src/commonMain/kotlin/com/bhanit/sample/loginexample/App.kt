@@ -223,6 +223,7 @@ fun App() {
                         when (featureName) {
                             "Swipe Refresh" -> navController.navigate(Screen.SwipeRefresh)
                             "Pagination" -> navController.navigate(Screen.Pagination)
+                            "Profile" -> navController.navigate(Screen.Profile)
                             else -> navController.navigate(Screen.ComponentDetail(featureName))
                         }
                     },
@@ -290,6 +291,12 @@ fun App() {
 
             composable<Screen.Pagination> {
                 com.bhanit.sample.loginexample.features.PaginationView(onBack = { navController.popBackStack() })
+            }
+
+            composable<Screen.Profile> {
+                com.bhanit.sample.loginexample.features.ProfileView(
+                    onBack = { navController.popBackStack() }
+                )
             }
         }
     }

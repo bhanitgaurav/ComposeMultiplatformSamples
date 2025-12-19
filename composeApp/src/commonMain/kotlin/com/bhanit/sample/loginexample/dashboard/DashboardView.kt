@@ -8,7 +8,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -24,6 +24,8 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -43,7 +45,16 @@ fun DashboardView(
     onExit: () -> Unit = {},
     onLogout: () -> Unit = {},
 ) {
-    val backStack = remember { mutableStateListOf(DashboardTab.HOME) }
+    val backStack = rememberSaveable(
+        saver = listSaver(
+            save = { it.map { tab -> tab.name } },
+            restore = { saved ->
+                mutableStateListOf<DashboardTab>().apply {
+                    addAll(saved.map { name -> DashboardTab.valueOf(name) })
+                }
+            }
+        )
+    ) { mutableStateListOf(DashboardTab.HOME) }
     val selectedTab = backStack.last()
 
     var lastBackPressTime by remember { mutableStateOf(0L) }
@@ -112,7 +123,10 @@ fun DashboardView(
                     )
 
                     DashboardTab.ABOUT -> AboutView()
-                    DashboardTab.SETTINGS -> SettingsView(onLogout = onLogout)
+                    DashboardTab.SETTINGS -> SettingsView(
+                        onNavigateToProfile = { onNavigate("Profile") },
+                        onLogout = onLogout
+                    )
                 }
             }
         }
@@ -127,6 +141,6 @@ fun DashboardViewPreview() {
 
 enum class DashboardTab(val label: String, val icon: ImageVector) {
     HOME("Home", Icons.Default.Home),
-    ABOUT("Bhanit Gaurav", Icons.Default.Info),
+    ABOUT("Bhanit Gaurav", Icons.Default.Person),
     SETTINGS("Settings", Icons.Default.Settings)
 }
