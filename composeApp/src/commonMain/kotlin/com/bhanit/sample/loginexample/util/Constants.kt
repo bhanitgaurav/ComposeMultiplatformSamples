@@ -12,6 +12,7 @@ object Constants {
         "Date & Time Picker",
         "Dialogs",
         "ExoPlayer",
+        "Grids",
         "Lists",
         "Loading & Progress",
         "Menus",

@@ -27,11 +27,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bhanit.sample.loginexample.util.rememberBiometricManager
 import com.bhanit.sample.loginexample.viewmodel.ChangePasswordState
 import com.bhanit.sample.loginexample.viewmodel.SettingsViewModel
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
+
+@Preview
+@Composable
+fun SettingsPreview() {
+    SettingsView(onLogout = {})
+}
 
 @Composable
 fun SettingsView(
@@ -66,9 +74,13 @@ fun SettingsView(
                 .fillMaxSize()
                 .padding(padding)
                 .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.Start
         ) {
-            Text("Settings", style = MaterialTheme.typography.headlineMedium)
+            Text(
+                "Settings",
+                style = MaterialTheme.typography.headlineMedium,
+                textAlign = TextAlign.Left
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
 
