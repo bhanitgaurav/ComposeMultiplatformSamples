@@ -229,7 +229,11 @@ fun App() {
                 DashboardView(
                     data = dashboard.data,
                     onNavigate = { featureName ->
-                        navController.navigate(Screen.ComponentDetail(featureName))
+                        when (featureName) {
+                            "Swipe Refresh" -> navController.navigate(Screen.SwipeRefresh)
+                            "Pagination" -> navController.navigate(Screen.Pagination)
+                            else -> navController.navigate(Screen.ComponentDetail(featureName))
+                        }
                     },
                     onExit = {
                         navController.popBackStack()
@@ -287,6 +291,14 @@ fun App() {
             composable<Screen.FullImage> { backStackEntry ->
                 val fullImage: Screen.FullImage = backStackEntry.toRoute()
                 FullImageView(url = fullImage.imageUrl, onBack = { navController.popBackStack() })
+            }
+
+            composable<Screen.SwipeRefresh> {
+                com.bhanit.sample.loginexample.features.SwipeRefreshView(onBack = { navController.popBackStack() })
+            }
+
+            composable<Screen.Pagination> {
+                com.bhanit.sample.loginexample.features.PaginationView(onBack = { navController.popBackStack() })
             }
         }
     }

@@ -23,6 +23,8 @@ object Constants {
         "Sheets",
         "Sliders",
         "Snackbar",
+        "Swipe Refresh",
+        "Pagination",
         "Switch",
         "Tabs",
         "TextFields",

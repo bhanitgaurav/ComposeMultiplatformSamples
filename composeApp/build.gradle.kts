@@ -58,6 +58,8 @@ kotlin {
             implementation(libs.webview)
             implementation(libs.datetime)
             implementation(libs.permissions.compose)
+            implementation(libs.ktor.client.content.negotiation)
+            implementation(libs.ktor.serialization.kotlinx.json)
 
 
 

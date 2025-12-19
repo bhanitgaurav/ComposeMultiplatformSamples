@@ -20,4 +20,10 @@ sealed interface Screen {
 
     @Serializable
     data class FullImage(val imageUrl: String) : Screen
+
+    @Serializable
+    data object SwipeRefresh : Screen
+
+    @Serializable
+    data object Pagination : Screen
 }
