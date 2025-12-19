@@ -9,6 +9,7 @@ class SaveUserUseCase(private val repository: UserRepository) {
 
 class GetUserUseCase(private val repository: UserRepository) {
     operator fun invoke() = repository.getUser()
+    fun isBiometricEnabled() = repository.isBiometricEnabled()
 }
 
 class ClearUserUseCase(private val repository: UserRepository) {

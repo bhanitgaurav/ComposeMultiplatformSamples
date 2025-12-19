@@ -20,6 +20,7 @@ okio = "3.9.1"
 coil = "3.0.4"
 ktor = "3.0.1"
 androidx-media3 = "1.5.0"
+androidx-biometric = "1.1.0"
 
 
 
@@ -53,6 +54,7 @@ permissions-compose = { module = "dev.icerock.moko:permissions-compose", version
 androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "androidx-media3" }
 androidx-media3-ui = { module = "androidx.media3:media3-ui", version.ref = "androidx-media3" }
 androidx-media3-session = { module = "androidx.media3:media3-session", version.ref = "androidx-media3" }
+androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "androidx-biometric" }
 
 
 

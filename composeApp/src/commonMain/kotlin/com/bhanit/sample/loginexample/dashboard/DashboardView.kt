@@ -36,6 +36,7 @@ fun DashboardView(
     data: String,
     onNavigate: (String) -> Unit,
     onExit: () -> Unit = {},
+    onLogout: () -> Unit = {},
 ) {
     val backStack = remember { mutableStateListOf(DashboardTab.HOME) }
     val selectedTab = backStack.last()
@@ -92,7 +93,7 @@ fun DashboardView(
                 )
 
                 DashboardTab.ABOUT -> AboutView()
-                DashboardTab.SETTINGS -> SettingsView()
+                DashboardTab.SETTINGS -> SettingsView(onLogout = onLogout)
             }
         }
     }

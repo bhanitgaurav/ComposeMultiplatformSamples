@@ -128,6 +128,11 @@ fun App() {
                     },
                     onExit = {
                         navController.popBackStack()
+                    },
+                    onLogout = {
+                        navController.navigate(Screen.Login) {
+                            popUpTo<Screen.Dashboard> { inclusive = true }
+                        }
                     }
                 )
             }

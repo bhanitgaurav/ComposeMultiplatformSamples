@@ -1,6 +1,5 @@
 package com.bhanit.sample.loginexample.registrationAndLogin
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -8,27 +7,29 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
-import com.bhanit.sample.loginexample.viewmodel.LoginViewModel
-import com.bhanit.sample.loginexample.viewmodel.LoginState
-import org.koin.compose.viewmodel.koinViewModel
-import org.koin.core.annotation.KoinExperimentalAPI
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.bhanit.sample.loginexample.util.rememberBiometricManager
+import com.bhanit.sample.loginexample.viewmodel.LoginState
+import com.bhanit.sample.loginexample.viewmodel.LoginViewModel
+import kotlinx.coroutines.launch
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.annotation.KoinExperimentalAPI
 
 @OptIn(KoinExperimentalAPI::class)
 @Composable
@@ -40,6 +41,11 @@ fun LoginView(
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val loginState by viewModel.loginState.collectAsState()
+    val isBiometricEnabled by viewModel.isBiometricEnabled.collectAsState()
+
+    val scope = rememberCoroutineScope()
+    val biometricManager = rememberBiometricManager()
+    val isBiometricAvailable = remember(biometricManager) { biometricManager.canAuthenticate() }
 
     LaunchedEffect(loginState) {
         if (loginState is LoginState.Success) {
@@ -92,6 +98,23 @@ fun LoginView(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Login")
+        }
+
+        if (isBiometricEnabled && isBiometricAvailable) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = {
+                    scope.launch {
+                        val result = biometricManager.authenticate()
+                        if (result.isSuccess) {
+                            viewModel.onBiometricLoginSuccess()
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Login with Biometrics")
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
