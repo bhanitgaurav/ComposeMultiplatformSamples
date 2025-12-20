@@ -4,6 +4,12 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+    <key>NSCameraUsageDescription</key>
+    <string>This app requires camera access to take photos.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>This app requires access to your photo library to select images.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>This app requires Face ID access for secure login.</string>
     <key>CFBundleDisplayName</key>
     <string>Compose Samples</string>
 </dict>
