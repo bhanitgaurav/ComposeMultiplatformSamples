@@ -127,10 +127,20 @@ fun CameraSection(
             Button(onClick = {
                 scope.launch {
                     try {
-                        // Start native camera
-                        mediaManager.launchCamera { bitmap ->
-                            capturedImage = bitmap
-                            println("MediaManager: Captured image size: ${bitmap?.width}x${bitmap?.height}")
+                        if (controller.isPermissionGranted(Permission.CAMERA)) {
+                            mediaManager.launchCamera { bitmap ->
+                                capturedImage = bitmap
+                            }
+                        } else {
+                            try {
+                                controller.providePermission(Permission.CAMERA)
+                                // Permission granted, launch camera
+                                mediaManager.launchCamera { bitmap ->
+                                    capturedImage = bitmap
+                                }
+                            } catch (e: Exception) {
+                                println("Camera permission denied: ${e.message}")
+                            }
                         }
                     } catch (e: Exception) {
                         println("Camera launch failed: ${e.message}")
